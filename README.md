@@ -21,4 +21,6 @@ Across seeds 42, 123, and 2027, ensemble OOF AUC was 0.91726 ± 0.00024 (range 0
 
 The feature ablation at seed 42 supports retaining subject aggregates: ExtraTrees OOF AUC was 0.9157 with all features versus 0.9129 without subject aggregates. Radiographic-only scored 0.9073 and the clinical/function-only group 0.8794. The ablation artifact is generated as `evidence/ablation_report.json` and is not used to tune on the public labels.
 
+`code/model_search.py` records a fixed-fold ExtraTrees search. Among the tested candidates, `min_samples_leaf=2, max_features=sqrt` scored 0.91595 OOF AUC; `leaf=1` scored 0.90984. The main ensemble is not silently replaced by this single search winner; model changes require repeat-seed confirmation.
+
 Kaggle submission is intentionally paused. The competition data is synthetic and explicitly not for clinical use. Any future submission requires a fresh rule/time-window review and an explicit human decision at the final Submit action.
