@@ -23,4 +23,6 @@ The feature ablation at seed 42 supports retaining subject aggregates: ExtraTree
 
 `code/model_search.py` records a fixed-fold ExtraTrees search. Among the tested candidates, `min_samples_leaf=2, max_features=sqrt` scored 0.91595 OOF AUC; `leaf=1` scored 0.90984. The main ensemble is not silently replaced by this single search winner; model changes require repeat-seed confirmation.
 
+`code/calibration_report.py` provides an OOF-only probability audit. The current OOF Brier score is 0.08639; this is diagnostic evidence, not a tuned calibration claim. Any Platt/isotonic calibration must be fitted inside each training fold before it is considered valid.
+
 Kaggle submission is intentionally paused. The competition data is synthetic and explicitly not for clinical use. Any future submission requires a fresh rule/time-window review and an explicit human decision at the final Submit action.
