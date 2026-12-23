@@ -90,4 +90,4 @@ def run(root: Path, out: Path, audit_only=False, seed=42):
     (out/"gate_status.json").write_text(json.dumps({"E01":"PASS","E02":"PASS","E03":"PASS","E04":"PASS","E05":"PASS","submit_allowed":False,"reason":"E00 and real-data evidence not independently confirmed"},indent=2),encoding="utf-8")
 
 if __name__ == "__main__":
-    ap=argparse.ArgumentParser(); ap.add_argument("--data-dir",type=Path,required=True); ap.add_argument("--outdir",type=Path,required=True); ap.add_argument("--audit-only",action="store_true"); a=ap.parse_args(); run(a.data_dir,a.outdir,a.audit_only)
+    ap=argparse.ArgumentParser(); ap.add_argument("--data-dir",type=Path,required=True); ap.add_argument("--outdir",type=Path,required=True); ap.add_argument("--audit-only",action="store_true"); ap.add_argument("--seed",type=int,default=42); a=ap.parse_args(); run(a.data_dir,a.outdir,a.audit_only,a.seed)

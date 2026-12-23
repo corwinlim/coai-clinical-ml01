@@ -8,6 +8,7 @@ Research MVP for knee-level 12–48 month TKR risk prediction. The CPU-first pip
 python -m pytest -q
 python code/ml01_build01.py --data-dir PATH_TO_KAGGLE_DATA --outdir evidence --audit-only
 python code/ml01_build01.py --data-dir PATH_TO_KAGGLE_DATA --outdir evidence
+python code/ml01_build01.py --data-dir PATH_TO_KAGGLE_DATA --outdir evidence_seed123 --seed 123
 ```
 
 Training stops if E01 fails. `evidence/model_metrics.json` records component fold AUCs, ensemble OOF AUC, public-validation AUC, and feature importance. `evidence/oof.csv` contains each training prediction and both component predictions. Raw Kaggle data and generated evidence are excluded from Git.
@@ -15,5 +16,7 @@ Training stops if E01 fails. `evidence/model_metrics.json` records component fol
 ## Current real-data evidence
 
 The current local run is a research baseline, not a leaderboard claim: ExtraTrees OOF AUC 0.9158, HistGradientBoosting OOF AUC 0.9157, 50/50 ensemble OOF AUC 0.9175, and public-validation AUC 0.9182. These figures are subject-grouped and use only observed v00/v01 covariates; `val_public_labels.csv` is used once for evaluation and never for fitting or tuning.
+
+Across seeds 42, 123, and 2027, ensemble OOF AUC was 0.91726 ± 0.00024 (range 0.91700–0.91749). This supports stability of the current MVP, but is not evidence of private-leaderboard performance.
 
 Kaggle submission is intentionally paused. The competition data is synthetic and explicitly not for clinical use. Any future submission requires a fresh rule/time-window review and an explicit human decision at the final Submit action.
