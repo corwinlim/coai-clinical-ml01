@@ -1,0 +1,6 @@
+data/raw/
+evidence/*.csv
+evidence/*.json
+outputs/*
+__pycache__/
+.pytest_cache/
