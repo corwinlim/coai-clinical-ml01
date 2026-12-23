@@ -20,8 +20,17 @@ def load(root: Path, stem: str) -> pd.DataFrame:
     if not p.exists(): raise FileNotFoundError(p)
     return pd.read_csv(p)
 
+def with_id(df: pd.DataFrame) -> pd.DataFrame:
+    """Normalize the official composite key to the submission-facing id."""
+    out = df.copy()
+    if ID not in out.columns and {GROUP, "side"}.issubset(out.columns):
+        out[ID] = out[GROUP].astype(str) + "_" + out["side"].astype(str)
+    if ID not in out.columns:
+        raise ValueError(f"missing {ID} or composite ({GROUP}, side) key")
+    return out
+
 def audit(root: Path) -> dict:
-    tr, lab, va, vl, te, sub = [load(root, x) for x in ("train_features", "train_labels", "val_public_features", "val_public_labels", "test_private_features", "sample_submission")]
+    tr, lab, va, vl, te, sub = [with_id(load(root, x)) for x in ("train_features", "train_labels", "val_public_features", "val_public_labels", "test_private_features", "sample_submission")]
     checks = {}
     checks["train_label_rows"] = {"pass": len(tr) == len(lab), "actual": [len(tr), len(lab)]}
     checks["target_binary"] = {"pass": set(lab[TARGET].dropna().unique()).issubset({0, 1}), "values": sorted(lab[TARGET].dropna().unique().tolist())}
@@ -41,7 +50,7 @@ def run(root: Path, out: Path, audit_only=False, seed=42):
     out.mkdir(parents=True, exist_ok=True); report=audit(root); (out/"schema_audit.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     if not report["all_pass"]: raise SystemExit("E01 failed; training stopped")
     if audit_only: return
-    tr, lab, va, vl, te, sub = [load(root, x) for x in ("train_features", "train_labels", "val_public_features", "val_public_labels", "test_private_features", "sample_submission")]
+    tr, lab, va, vl, te, sub = [with_id(load(root, x)) for x in ("train_features", "train_labels", "val_public_features", "val_public_labels", "test_private_features", "sample_submission")]
     y=lab.set_index(ID).loc[tr[ID],TARGET].to_numpy(); cols=features(tr); X=tr[cols]; groups=tr[GROUP]; oof=np.zeros(len(tr)); fold_auc=[]
     for fold,(a,b) in enumerate(StratifiedGroupKFold(5,shuffle=True,random_state=seed).split(X,y,groups)):
         m=make_pipeline(SimpleImputer(strategy="median",add_indicator=True),ExtraTreesClassifier(n_estimators=300,min_samples_leaf=2,class_weight="balanced",random_state=seed+fold,n_jobs=-1)); m.fit(X.iloc[a],y[a]); oof[b]=m.predict_proba(X.iloc[b])[:,1]; fold_auc.append(roc_auc_score(y[b],oof[b]))
