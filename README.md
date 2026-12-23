@@ -25,4 +25,6 @@ The feature ablation at seed 42 supports retaining subject aggregates: ExtraTree
 
 `code/calibration_report.py` provides an OOF-only probability audit. The current OOF Brier score is 0.08639; this is diagnostic evidence, not a tuned calibration claim. Any Platt/isotonic calibration must be fitted inside each training fold before it is considered valid.
 
+`code/distribution_report.py` audits covariate means and missingness across train, public, and private features without reading labels. The current maximum standardized mean shift is 0.0488; this is a “no obvious mean drift” finding, not a guarantee of private-holdout generalization.
+
 Kaggle submission is intentionally paused. The competition data is synthetic and explicitly not for clinical use. Any future submission requires a fresh rule/time-window review and an explicit human decision at the final Submit action.
