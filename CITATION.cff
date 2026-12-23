@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "COAI Clinical ML-01: Evidence-First TKR Prediction"
+message: "If you use this research pipeline, please cite the repository."
+type: software
+authors:
+  - family-names: COAI
+    given-names: Research Team
+repository-code: "https://github.com/corwinlim/coai-clinical-ml01"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-23
