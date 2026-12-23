@@ -1,5 +1,19 @@
 # COAI Clinical ML-01 — Evidence-First TKR Prediction
 
-Knee-level 12–48 month TKR risk baseline. Code and synthetic tests only; Kaggle data, credentials and artifacts are excluded.
+Research MVP for knee-level 12–48 month TKR risk prediction. The CPU-first pipeline performs a schema/leakage audit, subject-grouped stratified CV, leakage-safe subject-level covariate aggregates, ExtraTrees and HistGradientBoosting comparison, and OOF/submission-contract checks.
 
-Run `python -m pytest -q`. Real data: `python code/ml01_build01.py --data-dir PATH --outdir evidence --audit-only`, then train only after E01 passes. Submit stays blocked until E00 and real-data E01–E05 are independently verified. Because official terms prohibit submitted pre-existing projects/code, this repository is a pre-window research blueprint, not a contest submission artifact.
+## Reproduce
+
+```text
+python -m pytest -q
+python code/ml01_build01.py --data-dir PATH_TO_KAGGLE_DATA --outdir evidence --audit-only
+python code/ml01_build01.py --data-dir PATH_TO_KAGGLE_DATA --outdir evidence
+```
+
+Training stops if E01 fails. `evidence/model_metrics.json` records component fold AUCs, ensemble OOF AUC, public-validation AUC, and feature importance. `evidence/oof.csv` contains each training prediction and both component predictions. Raw Kaggle data and generated evidence are excluded from Git.
+
+## Current real-data evidence
+
+The current local run is a research baseline, not a leaderboard claim: ExtraTrees OOF AUC 0.9158, HistGradientBoosting OOF AUC 0.9157, 50/50 ensemble OOF AUC 0.9175, and public-validation AUC 0.9182. These figures are subject-grouped and use only observed v00/v01 covariates; `val_public_labels.csv` is used once for evaluation and never for fitting or tuning.
+
+Kaggle submission is intentionally paused. The competition data is synthetic and explicitly not for clinical use. Any future submission requires a fresh rule/time-window review and an explicit human decision at the final Submit action.
