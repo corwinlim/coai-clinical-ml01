@@ -19,4 +19,6 @@ The current local run is a research baseline, not a leaderboard claim: ExtraTree
 
 Across seeds 42, 123, and 2027, ensemble OOF AUC was 0.91726 ± 0.00024 (range 0.91700–0.91749). This supports stability of the current MVP, but is not evidence of private-leaderboard performance.
 
+The feature ablation at seed 42 supports retaining subject aggregates: ExtraTrees OOF AUC was 0.9157 with all features versus 0.9129 without subject aggregates. Radiographic-only scored 0.9073 and the clinical/function-only group 0.8794. The ablation artifact is generated as `evidence/ablation_report.json` and is not used to tune on the public labels.
+
 Kaggle submission is intentionally paused. The competition data is synthetic and explicitly not for clinical use. Any future submission requires a fresh rule/time-window review and an explicit human decision at the final Submit action.
