@@ -35,3 +35,13 @@ Before any future submission, append the exact commit, run directory, model metr
 - Leader Kaggle ID: `corwinlim`
 - Portal team roster shows the Kaggle handle; Kaggle ID ownership verification: **HOLD** because the portal reports `Verification opens soon`
 - No Kaggle submission was made for HackIEEE in this step.
+
+## Official Kaggle submission — 2026-12-27
+
+- Competition: `hack-ieee-ml-challenge`
+- Artifact: `evidence/runtime2/submission.csv`
+- Submission ref: `60530660`
+- Kaggle status: **Success / Complete**
+- Public score: `0.91823`
+- CLI reported: 4 submissions remaining today
+- Portal Kaggle ID ownership verification: **HOLD**; portal still reports `Verification opens soon`
