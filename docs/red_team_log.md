@@ -26,3 +26,12 @@ Before any future submission, append the exact commit, run directory, model metr
 - `submission.csv` SHA256: `F2707584C982DB35092EB1E5F603C79DA7817E3C093CEE93134C384ACA6A37F5`
 - `schema_audit.json` SHA256: `E375ACC1849E2F954A06AFA58D05C4C13E70BEEB41B02F1431A4745952B6A698`
 - E00 eligibility/portal registration: **HOLD**; Kaggle submission: **NO-GO**
+
+## Portal registration — 2026-12-27
+
+- HackIEEE team: `COAI Clinical ML-01`
+- Team code: `TM-MVXE`
+- Track: `ML — Machine Learning`
+- Leader Kaggle ID: `corwinlim`
+- Portal team roster shows the Kaggle handle; Kaggle ID ownership verification: **HOLD** because the portal reports `Verification opens soon`
+- No Kaggle submission was made for HackIEEE in this step.
