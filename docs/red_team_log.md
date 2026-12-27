@@ -13,3 +13,16 @@
 - Red-team verdict: **BUILD GO / SUBMIT HOLD**
 
 Before any future submission, append the exact commit, run directory, model metrics, SHA256, rule review date, and human confirmation to this file.
+
+## Runtime evidence — 2026-12-27
+
+- Run directory: `evidence/runtime2`
+- Code revision at execution: `3005208`
+- E01 schema/leakage: **PASS**; E02 grouped CV: **PASS**; E03 baseline/OOF: **PASS**
+- E04 public validation: **PASS**; E05 submission contract: **PASS**
+- OOF ensemble ROC-AUC: `0.9174884539985041`
+- Public validation ROC-AUC: `0.918235472881112`
+- Submission: 5,544 rows; 5,544 unique IDs; probabilities `[0.0026537, 0.9925406]`; no NaN/inf
+- `submission.csv` SHA256: `F2707584C982DB35092EB1E5F603C79DA7817E3C093CEE93134C384ACA6A37F5`
+- `schema_audit.json` SHA256: `E375ACC1849E2F954A06AFA58D05C4C13E70BEEB41B02F1431A4745952B6A698`
+- E00 eligibility/portal registration: **HOLD**; Kaggle submission: **NO-GO**

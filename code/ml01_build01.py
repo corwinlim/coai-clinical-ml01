@@ -62,7 +62,17 @@ def make_features(df: pd.DataFrame) -> pd.DataFrame:
 def run(root: Path, out: Path, audit_only=False, seed=42):
     out.mkdir(parents=True, exist_ok=True); report=audit(root); (out/"schema_audit.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     if not report["all_pass"]: raise SystemExit("E01 failed; training stopped")
-    if audit_only: return
+    if audit_only:
+        (out / "gate_status.json").write_text(json.dumps({
+            "E01": "PASS",
+            "E02": "HOLD",
+            "E03": "HOLD",
+            "E04": "HOLD",
+            "E05": "HOLD",
+            "submit_allowed": False,
+            "reason": "Audit-only run; grouped CV, model evidence, validation, and submission contract remain unexecuted"
+        }, indent=2), encoding="utf-8")
+        return
     tr, lab, va, vl, te, sub = [with_id(load(root, x)) for x in ("train_features", "train_labels", "val_public_features", "val_public_labels", "test_private_features", "sample_submission")]
     y=lab.set_index(ID).loc[tr[ID],TARGET].to_numpy(); X=make_features(tr); cols=list(X.columns); groups=tr[GROUP]
     oof_et=np.zeros(len(tr)); oof_hgb=np.zeros(len(tr)); fold_auc=[]; fold_auc_hgb=[]

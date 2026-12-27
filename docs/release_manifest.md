@@ -22,3 +22,11 @@
 - Public validation: `0.91824` for seed 42
 - Submission contract: 5,544 rows; finite probabilities; SHA256 recorded in `red_team_log.md`
 - Kaggle Submit: HOLD by explicit project decision
+
+## Latest runtime receipt
+
+- Run: `evidence/runtime2`
+- Revision: `3005208`
+- E01–E05: PASS on local real competition files
+- Submission SHA256: `F2707584C982DB35092EB1E5F603C79DA7817E3C093CEE93134C384ACA6A37F5`
+- E00 eligibility and formal submission remain HOLD/NO-GO pending rule confirmation and portal registration.
